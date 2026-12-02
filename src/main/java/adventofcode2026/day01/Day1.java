@@ -1,17 +1,18 @@
-package adventofcode2026.day1;
+package adventofcode2026.day01;
 
-import common.LoadInputs;
+import common.InputReader;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.util.*;
 
 public class Day1 {
-    public static void main(String[] args) throws FileNotFoundException {
-        Scanner inputFile = new Scanner(new File("src/main/resources/adventofcode2026/day01/puzzle.txt"));
-        List<Long> list = LoadInputs.getLongsList(inputFile);
+    public static void main(String[] args) {
+        File inputFile = new File("src/main/resources/adventofcode2026/day01/puzzle.txt");
+        List<Long> list = InputReader.getLongsList(inputFile);
+
         Map<Long, Long> map  = new HashMap<>();
         for (Long value : list) {
+
             map.put(value, map.getOrDefault(value, 0L) + 1);
         }
 
