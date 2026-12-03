@@ -36,4 +36,21 @@ public class InputReader {
             throw new UncheckedIOException("File not found, "+ e.getMessage(),e);
         }
     }
+
+    public static List<List<Character>> get2DimCharacterList(File inputFile) {
+        try(Scanner fileScanner = new Scanner(inputFile)) {
+            List<List<Character>> twoDimList = new ArrayList<>();
+            while (fileScanner.hasNextLine()) {
+                List<Character> oneDimList = new ArrayList<>();
+                String value = fileScanner.nextLine();
+                for(char c : value.toCharArray()) {
+                    oneDimList.add(c);
+                }
+                twoDimList.add(oneDimList);
+            }
+            return twoDimList;
+        } catch (FileNotFoundException e) {
+            throw new UncheckedIOException("File not found, "+ e.getMessage(),e);
+        }
+    }
 }
