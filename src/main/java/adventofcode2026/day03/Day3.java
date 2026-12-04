@@ -27,7 +27,7 @@ public class Day3 {
         }
 
         part1(list, coordinatesMap);
-        //part2(list, coordinatesMap);
+        part2(list, coordinatesMap);
     }
 
     private static void part1(List<List<Character>> list,  Map<Integer, List<Integer>> coordinatesMap) {
@@ -65,68 +65,66 @@ public class Day3 {
     }
 
     private static void part2(List<List<Character>> list,   Map<Integer, List<Integer>> coordinatesMap) {
-//        Map<Integer, List<int[]>> achievableTreesFromXPoint = new HashMap<>();
-//
-//        AtomicInteger countedTrees = new AtomicInteger();
-//
-//        coordinatesMap.forEach((x, yList) -> {
-//            List<int[]> achievableTrees = new ArrayList<>();
-//
-//            for(int i = 0 ; i < yList.size(); i++) {
-//                achievableTrees.add(new int[] {x, yList.get(i)});
-//            }
-//
-//            for(int i = 0 ; i < yList.size(); i++) {
-//                int y = yList.get(i);
-//
-//                coordinatesMap.forEach((x2, yList2) -> {
-//                    if(x2 > x) {
-//                        for(int j = 0 ; j < yList2.size(); j++) {
-//                            int y2 = yList2.get(j);
-//
-//                            if(y2 > y) {
-//                                achievableTrees.add(new int[] {x2, y2});
-//                            }
-//                        }
-//                    }
-//                });
-//            }
-//
-//            achievableTreesFromXPoint.put(x, achievableTrees);
-//        });
-//
-//        achievableTreesFromXPoint.forEach((x, yList) -> {
-//
-//            for(int i = 0 ; i < yList.size(); i++) {
-//                int achievableX = yList.get(i)[0];
-//                int achievableY = yList.get(i)[1];
-//
-//                for(int j = i+1 ; j < yList.size(); j++) {
-//                    int nextAchievableX = yList.get(j)[0];
-//                    int nextAchievableY = yList.get(j)[1];
-//
-//                    int boundary = list.size()-1;
-//
-//                    int a = nextAchievableY - achievableY;
-//                    int b = nextAchievableX - achievableX;
-//
-//                    int offset1X = achievableX+a;
-//                    int offset1Y = achievableY-b;
-//                    int offset2X = nextAchievableX+a;
-//                    int offset2Y = nextAchievableY-b;
-//
-//                    System.out.println(offset1X + " " + offset1Y + " " + offset2X + " " + offset2Y);
-//                    if(offset1X > 0 && offset1Y > 0 && offset2X < boundary && offset2Y < boundary) {
-//                        if(list.get(offset1X).get(offset1Y) == '#') {
-//                            if(list.get(offset2X).get(offset2Y) == '#') {
-//                                countedTrees.getAndIncrement();
-//                            }
-//                        }
-//                    }
-//                }
-//            }
-//        });
+        Map<Integer, List<int[]>> achievableTreesFromXPoint = new HashMap<>();
 
-        //System.out.println(countedTrees.get());
+        AtomicInteger countedTrees = new AtomicInteger();
+
+        coordinatesMap.forEach((x, yList) -> {
+            List<int[]> achievableTrees = new ArrayList<>();
+
+            for (Integer integer : yList) {
+                achievableTrees.add(new int[]{x, integer});
+            }
+            coordinatesMap.forEach((x2, yList2) -> {
+                if(x2 > x) {
+                    for (int y2 : yList2) {
+                        if (!yList.isEmpty()) {
+                            if (y2 > yList.getFirst()) {
+                                achievableTrees.add(new int[]{x2, y2});
+                            }
+                        }
+                    }
+                }
+            });
+
+            achievableTreesFromXPoint.put(x, achievableTrees);
+        });
+
+        achievableTreesFromXPoint.forEach((x, yList) -> {
+
+            for(int i = 0 ; i < coordinatesMap.get(x).size(); i++) {
+                int achievableX = yList.get(i)[0];
+                int achievableY = yList.get(i)[1];
+
+                for(int j = i+1 ; j < yList.size(); j++) {
+                    int nextAchievableX = yList.get(j)[0];
+                    int nextAchievableY = yList.get(j)[1];
+
+                    int bottomBoundary = list.size()-1;
+                    int leftBoundary = 0;
+
+                    int a, b;
+                    if(nextAchievableX >= achievableX && nextAchievableY > achievableY) {
+                        a = nextAchievableY - achievableY;
+                        b = nextAchievableX - achievableX;
+                    } else continue;
+
+                    int possibleP1Y = achievableY - b;
+                    int possibleP1X = achievableX + a;
+                    int possibleP2Y = nextAchievableY - b;
+                    int possibleP2X = nextAchievableX + a;
+
+                    if(possibleP1Y >= leftBoundary && possibleP2X <= bottomBoundary && possibleP2Y >= leftBoundary && possibleP1X <= bottomBoundary) {
+                        if(list.get(possibleP1X).get(possibleP1Y) == '#') {
+                            if(list.get(possibleP2X).get(possibleP2Y) == '#') {
+                                countedTrees.getAndIncrement();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        System.out.println(countedTrees.get());
     }
 }
