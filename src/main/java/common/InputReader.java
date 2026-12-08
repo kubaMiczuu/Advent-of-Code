@@ -53,4 +53,29 @@ public class InputReader {
             throw new UncheckedIOException("File not found, "+ e.getMessage(),e);
         }
     }
+
+    public static List<String> getButtonsList(File inputFile) {
+        try(Scanner fileScanner = new Scanner(inputFile)) {
+            List<String> list = new ArrayList<>();
+            while (fileScanner.hasNextLine()) {
+                String line =  fileScanner.nextLine();
+                for(int i = 0; i < line.length(); i++) {
+                    if(line.charAt(i) == '[') {
+                        int openingIndex = i+1;
+                        int closingIndex = 0;
+                        for(int j = i; j < line.length(); j++) {
+                            if(line.charAt(j) == ']') {
+                                closingIndex = j;
+                                break;
+                            }
+                        }
+                        list.add(line.substring(openingIndex, closingIndex));
+                    }
+                }
+            }
+            return list;
+        } catch (FileNotFoundException e) {
+            throw new UncheckedIOException("File not found, "+ e.getMessage(),e);
+        }
+    }
 }
