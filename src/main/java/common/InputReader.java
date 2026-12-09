@@ -3,9 +3,7 @@ package common;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.UncheckedIOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 public class InputReader {
     public static List<Long> getLongsList(File inputFile) {
@@ -74,6 +72,26 @@ public class InputReader {
                 }
             }
             return list;
+        } catch (FileNotFoundException e) {
+            throw new UncheckedIOException("File not found, "+ e.getMessage(),e);
+        }
+    }
+
+    public static Map<String, Set<String>> getAdjecencyMap(File inputFile) {
+        try(Scanner fileScanner = new Scanner(inputFile)) {
+            Map<String, Set<String>> map = new HashMap<>();
+            while (fileScanner.hasNextLine()) {
+                String line =  fileScanner.nextLine();
+                String[] lineParts =  line.split("-");
+                String key = lineParts[0];
+                String[] neighbours = lineParts[1].split(",");
+
+                for(String neighbour : neighbours) {
+                    map.computeIfAbsent(key, k -> new HashSet<>()).add(neighbour);
+                    map.computeIfAbsent(neighbour, k -> new HashSet<>()).add(key);
+                }
+            }
+            return map;
         } catch (FileNotFoundException e) {
             throw new UncheckedIOException("File not found, "+ e.getMessage(),e);
         }
