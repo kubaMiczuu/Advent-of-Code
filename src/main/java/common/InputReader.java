@@ -96,4 +96,16 @@ public class InputReader {
             throw new UncheckedIOException("File not found, "+ e.getMessage(),e);
         }
     }
+
+    public static List<String> readLines(File inputFile) {
+        try(Scanner fileScanner = new Scanner(inputFile)) {
+            List<String> list = new ArrayList<>();
+            while(fileScanner.hasNextLine()) {
+                list.add(fileScanner.nextLine());
+            }
+            return list;
+        } catch (FileNotFoundException e) {
+            throw new UncheckedIOException("File not found, "+ e.getMessage(),e);
+        }
+    }
 }
